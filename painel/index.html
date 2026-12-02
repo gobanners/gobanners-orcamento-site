@@ -180,7 +180,7 @@ body.so-meu .sc{display:none}
 .mt-bateu .mt-bar i { background:var(--green); }
 .mt-bar b { position:absolute; top:-5px; width:3px; height:26px; background:var(--navy); border-radius:2px; }
 .mt-kpis { display:grid; gap:10px; grid-template-columns:repeat(3, minmax(0, 1fr)); }
-.mt-kpi { background:var(--soft); border-radius:12px; padding:10px 12px; } .mt-kpi .mt-l { font-size:12px; color:var(--muted); } .mt-kpi .mt-kv { font-size:19px; font-weight:800; font-variant-numeric:tabular-nums; }
+.mt-kpi { background:var(--soft); border-radius:12px; padding:10px 12px; } .mt-kpi .mt-l { font-size:12px; color:var(--muted); } .mt-kpi .mt-kv { font-size:17px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .mt-deg { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; margin-top:6px; }
 .mt-deg div { border:1px dashed var(--line); border-radius:10px; padding:8px 10px; font-size:13px; } .mt-deg div.mt-ok { border-style:solid; border-color:var(--green); background:#F1FAF5; }
 .mt-deg b { display:block; font-size:15px; }
@@ -393,7 +393,7 @@ function cartaoMetas(m, mesAtual) {
     : prox && prox.por_dia != null ? [`Precisa por dia útil (${prox.pct === 100 ? 'meta' : prox.pct + '%'})`, R2(prox.por_dia)]
     : ['Negócios ganhos', String(m.negocios)];
   const nota = prox
-    ? `Faltam <b>${R2(prox.falta)}</b> para ${prox.pct === 100 ? 'bater a meta do mês' : 'o degrau de ' + prox.pct + '%'}${mesAtual ? '' : ' (mês encerrado)'}.`
+    ? `${mesAtual ? 'Faltam' : 'Faltaram'} <b>${R2(prox.falta)}</b> para ${prox.pct === 100 ? 'bater a meta do mês' : 'o degrau de ' + prox.pct + '%'}.`
     : 'Passou de todos os degraus. Comissão no teto de 2,5%.';
   return `<div class="mt-col">
     <div class="mt-head"><div class="mt-av">${foto || esc(m.nome.charAt(0))}</div><div><div class="mt-n">${esc(m.nome)}</div>

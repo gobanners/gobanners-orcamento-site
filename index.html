@@ -704,7 +704,7 @@
   async function contato() {
     var vend = V, EQUIPE = { id: null, nome: '', whatsapp: vend.whatsapp, foto: null, artigo: 'a' };
     var titulo = function (a, b) { $('.brand .t1').textContent = a; $('.brand .t2').textContent = b; };
-    var depois = function () { return EXP.aberto ? '' : ' Respondo ' + esc(EXP.volta || 'no próximo dia útil') + '.'; };
+    var depois = function () { if (EXP.recesso) return ' Estamos em recesso e retornamos em ' + esc(EXP.recesso) + '. Seu pedido já está registrado e será um dos primeiros a ser atendido.'; return EXP.aberto ? '' : ' Respondo ' + esc(EXP.volta || 'no próximo dia útil') + '.'; };
     titulo('Fale com a GoBanners', 'Orçamento, pedidos e outros assuntos'); $('#stepinfo').hidden = true;
     V = EQUIPE;
     await bot('Oi! Aqui é a equipe da GoBanners. Como podemos ajudar?', 700);
@@ -768,7 +768,8 @@
     var abertura = 'Oi! 😊 ' + (V.nome ? 'Eu sou ' + (V.artigo === 'o' ? 'o ' : 'a ') + '<b>' + esc(V.nome) + '</b>, da GoBanners, e vou ajudar você com o seu orçamento!' : 'Aqui é a equipe da GoBanners, e vamos ajudar você com o seu orçamento!') +
       '<br><br>Vou fazer algumas perguntas rápidas para entender o que você precisa e dar continuidade ao seu atendimento.';
     if (L.produto_nome) abertura += ' Vi que você tem interesse em <b>' + esc(L.produto_nome) + '</b>.';
-    if (!EXP.aberto) { var volta = EXP.volta || 'no próximo dia útil'; abertura += '<span class="fora-exp">🌙 Agora estamos fora do expediente, mas pode deixar tudo por aqui. <b>' + esc(volta.charAt(0).toUpperCase() + volta.slice(1)) + '</b>, eu continuo com você.</span>'; }
+    if (EXP.recesso) abertura += '<span class="fora-exp">🎄 Estamos em recesso e retornamos em <b>' + esc(EXP.recesso) + '</b>. Pode deixar tudo por aqui: seu pedido fica registrado e será um dos primeiros a ser atendido.</span>';
+    else if (!EXP.aberto) { var volta = EXP.volta || 'no próximo dia útil'; abertura += '<span class="fora-exp">🌙 Agora estamos fora do expediente, mas pode deixar tudo por aqui. <b>' + esc(volta.charAt(0).toUpperCase() + volta.slice(1)) + '</b>, eu continuo com você.</span>'; }
     await bot(abertura, 900);
     /* Cada passo: n (número no contador), pular (quando não se aplica), voltar (rótulo do botão que traz de volta a ele),
        pergunta (texto), campo (como responder) e guardar (o que fazer com a resposta). */
@@ -907,7 +908,7 @@
     if (rf && rf.ok) avisarGoogle(!!rf.repetido); else concluiu = true;   // falha do servidor: o lead não ficou completo, não conta
     var pedido = L.produto_nome && L.produto_id !== 'outro' ? ' de ' + esc(L.produto_nome) : '';
     espe.querySelector('.bubble').innerHTML = 'Perfeito, ' + esc(primeiroNome(L.nome)) + '! 😊 Recebi sua solicitação de orçamento' + pedido + '.<br><br>' +
-      'Agora é só clicar no botão abaixo para continuar seu atendimento comigo pelo WhatsApp.' + (EXP.aberto ? '' : ' Respondo ' + esc(EXP.volta || 'no próximo dia útil') + '.');
+      'Agora é só clicar no botão abaixo para continuar seu atendimento comigo pelo WhatsApp.' + (EXP.recesso ? ' Estamos em recesso e retornamos em ' + esc(EXP.recesso) + '. Seu pedido já está registrado e será um dos primeiros a ser atendido.' : EXP.aberto ? '' : ' Respondo ' + esc(EXP.volta || 'no próximo dia útil') + '.');
     var texto = 'Oi' + (V.nome ? ', ' + V.nome : '') + '! Sou ' + L.nome + (L.empresa ? ', da empresa ' + L.empresa : '') + '. Acabei de pedir um orçamento' + (L.produto_nome && L.produto_id !== 'outro' ? ' de ' + L.produto_nome : '') + ' pelo site.';
     var fimRow = document.createElement('div'); fimRow.className = 'row bot quick fim';
     fimRow.innerHTML = avatar(true) + '<a class="cta" target="_blank" rel="noopener" href="https://wa.me/' + soDigitos(V.whatsapp || WHATS_PADRAO) + '?text=' + encodeURIComponent(texto) + '">' +
